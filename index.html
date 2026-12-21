@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#07080c">
+<title>Beton Nacht – Breakout „Sonne und Beton“</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- stummer Loop, damit iPhones Ton trotz Stummschalter abspielen -->
+<audio id="unlockAudio" loop playsinline preload="auto" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA="></audio>
+
+<canvas id="snow"></canvas>
+<div id="grain"></div>
+<div id="vignette"></div>
+
+<div id="app">
+  <header id="hud" class="hidden">
+    <div class="hud-l"><span id="hudFloor">9. OG</span></div>
+    <div class="hud-c"><div id="clock">23:15</div><div id="countdown">45:00</div></div>
+    <div class="hud-r">
+      <button id="btnSound" class="icon" aria-label="Ton an/aus">🔊</button>
+      <div id="letters"></div>
+    </div>
+  </header>
+  <main id="screen"></main>
+</div>
+
+<div id="scare" class="hidden"></div>
+<div id="flash" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+<div id="modal" class="hidden"><div class="modal-box"><div id="modalBody"></div><div class="modal-btns" id="modalBtns"></div></div></div>
+
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
