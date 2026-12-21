@@ -282,7 +282,10 @@ const SFX = (() => {
     const chords = [[57,60,64],[53,57,60],[50,53,57],[52,56,59]]; // Am F Dm E
     let step = 0, next = t() + 0.1;
     beatTimer = setInterval(() => {
-      while (next < t() + 0.3) {
+      if (ctx.state !== 'running') return;
+      if (next < t()) next = t() + 0.05;      // zurückgefallen? nicht aufholen, neu ansetzen
+      let guard = 0;
+      while (next < t() + 0.3 && guard++ < 8) {
         const i = step % 16, bar = Math.floor(step / 16) % 4;
         if (kick[i]) { const o = ctx.createOscillator(); o.frequency.setValueAtTime(130, next); o.frequency.exponentialRampToValueAtTime(42, next + 0.18);
           const kg = ctx.createGain(); env(kg, 0.003, 0.9, 0.3, next); o.connect(kg); kg.connect(lp); o.start(next); o.stop(next + 0.4); }
